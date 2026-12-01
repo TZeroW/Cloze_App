@@ -26,13 +26,12 @@
 }
 .spark {
   display: inline-block;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   background: var(--xp);
   transform: rotate(45deg);
   border-radius: 2px;
-  box-shadow: 0 0 8px var(--xp);
-  animation: ember 1.8s ease-in-out infinite;
+  animation: ember 2.2s ease-in-out infinite;
 }
 @keyframes ember {
   0%,
@@ -51,11 +50,20 @@
   border-radius: 12px;
   border: 1px solid var(--line);
   background: var(--surface);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   display: grid;
   place-items: center;
+  transition:
+    background var(--ease, 200ms ease-out),
+    border-color var(--ease, 200ms ease-out),
+    box-shadow var(--ease, 200ms ease-out);
 }
 .iconbtn:hover {
-  border-color: var(--accent);
+  background: var(--surface-2);
+  border-color: var(--line);
+  border-top-color: var(--line-top, var(--accent));
+  box-shadow: var(--shadow-glass, none);
 }
 .pill {
   display: inline-flex;
@@ -63,11 +71,95 @@
   gap: 6px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: var(--surface-2);
+  background: var(--surface);
+  border: 1px solid var(--line);
   font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
+}
+.palwrap {
+  position: relative;
+}
+.paldots {
+  display: grid;
+  grid-template-columns: repeat(2, 7px);
+  gap: 3px;
+}
+.paldots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+.palpop {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  width: 240px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid var(--line);
+  border-top-color: var(--line-top, var(--line));
+  box-shadow: var(--shadow-glass, 0 12px 32px rgba(0, 0, 0, 0.25));
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.palhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.palreset {
+  font-size: 11px;
+  color: var(--accent);
+  font-weight: 600;
+}
+.palpresets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.palpreset,
+.palcount {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.palpickers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.palpick {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.palpick input[type='color'] {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+}
+.palpick input[type='color']:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 .pill.xp {
   color: var(--xp);

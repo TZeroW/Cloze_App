@@ -33,6 +33,7 @@ import { norm, shuffle } from '../lib/text.js';
 import { RM, burst, busy, flyWord, setBusy, setShownXP } from '../ui/fx.js';
 import { toast } from '../ui/toast.js';
 import { isDark } from '../ui/topbar.js';
+import { PRESETS, applyBgColors, getBgColors, saveBgColors } from '../ui/bg-palette.js';
 
 Object.assign(ACT, {
   home() {
@@ -47,7 +48,30 @@ Object.assign(ACT, {
     try {
       localStorage.setItem(LS + '-theme', next);
     } catch (e) {}
+    applyBgColors(getBgColors(), next === 'dark');
     render();
+  },
+  palette() {
+    const pop = document.getElementById('bgPopover');
+    if (pop) pop.hidden = !pop.hidden;
+  },
+  bgPreset(d) {
+    const p = PRESETS.find((x) => x.id === d.id);
+    if (!p) return;
+    saveBgColors([...p.colors], isDark());
+    render();
+  },
+  bgReset() {
+    saveBgColors(null, isDark());
+    render();
+  },
+  bgCount() {
+    const cur = getBgColors() || [...PRESETS[0].colors];
+    const next = cur.length === 3 ? cur.slice(0, 2) : [...cur, '#a855f7'];
+    saveBgColors(next, isDark());
+    render();
+    const pop = document.getElementById('bgPopover');
+    if (pop) pop.hidden = false;
   },
   pref(d) {
     S.prefs[d.k] = d.v;
@@ -397,6 +421,15 @@ app.addEventListener('submit', (e) => {
   }
 });
 app.addEventListener('input', (e) => {
+  if (e.target.dataset && e.target.dataset.act === 'bgColor') {
+    const idx = +e.target.dataset.idx;
+    const cur = getBgColors() || [...PRESETS[0].colors];
+    cur[idx] = e.target.value;
+    saveBgColors(cur, isDark());
+    const dots = document.querySelectorAll('.paldots span');
+    if (dots[idx]) dots[idx].style.background = e.target.value;
+    return;
+  }
   if (e.target.classList && e.target.classList.contains('oin') && V.open) {
     const l = e.target.parentElement;
     V.open.vals[+e.target.dataset.o] = e.target.value;

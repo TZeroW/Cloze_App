@@ -24,11 +24,14 @@ import { DEV } from './core/progress.js';
 import { render } from './core/router.js';
 import { LS, S, initDb, loadLocal } from './core/storage.js';
 import { setShownXP } from './ui/fx.js';
+import { applyBgColors, getBgColors } from './ui/bg-palette.js';
+import { isDark } from './ui/topbar.js';
 
 try {
   const th = localStorage.getItem(LS + '-theme');
   if (th) document.documentElement.setAttribute('data-theme', th);
 } catch (e) {}
+applyBgColors(getBgColors(), isDark());
 loadLocal();
 if (S.examDate === '2026-12-01') S.examDate = '2026-12-02';
 if (!S.xpBy || !Object.keys(S.xpBy).length) {

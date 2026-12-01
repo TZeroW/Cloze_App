@@ -15,12 +15,21 @@ img {
   display: none !important;
 }
 body {
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 12% 8%, var(--bg-glow-1), transparent 65%),
+    radial-gradient(ellipse 60% 50% at 88% 15%, var(--bg-glow-2), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 78% 85%, var(--bg-glow-3), transparent 65%),
+    radial-gradient(ellipse 60% 45% at 22% 88%, var(--bg-glow-4), transparent 65%);
+  background-attachment: fixed;
   color: var(--ink);
   font-family: var(--f-body);
   font-size: 16px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+}
+::placeholder {
+  color: var(--tertiary, #71717a);
 }
 .wrap {
   max-width: 760px;
@@ -28,6 +37,13 @@ body {
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   padding-block: 14px 64px;
+}
+@media (min-width: 960px) {
+  .wrap {
+    max-width: 1080px;
+    padding-inline: 28px;
+    padding-block: 24px 72px;
+  }
 }
 h1,
 h2,

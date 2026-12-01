@@ -1,9 +1,16 @@
 /* Paneles */
 .panel {
   background: var(--surface);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
   border: 1px solid var(--line);
+  border-top-color: var(--line-top, var(--line));
   border-radius: var(--r);
   padding: 18px;
+  box-shadow: var(--shadow-glass, none);
+  transition:
+    background var(--ease, 200ms ease-out),
+    border-color var(--ease, 200ms ease-out);
 }
 .label {
   font-size: 12px;
